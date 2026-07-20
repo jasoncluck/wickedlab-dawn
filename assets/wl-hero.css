@@ -155,7 +155,9 @@
   }
 
   .wl-hero__trust {
-    gap: 16px;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .wl-btn-primary,
