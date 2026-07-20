@@ -7,7 +7,6 @@
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
 
-    <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
@@ -297,22 +296,7 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
-  <!-- BEAE-HEADER -->
-{%- render 'beae_header' -%}
-<!-- END BEAE-HEADER -->
-<!-- BEAE-GLOBAL-FONT -->
-{% capture the_snippet_global_font %}{% include 'beae-global-font' %}{% endcapture %}
-{% unless the_snippet_global_font contains 'Liquid error' %}
-{{ the_snippet_global_font }}
-{% endunless %}
-<!-- END BEAE-GLOBAL-FONT -->
-<!-- BEAE-GLOBAL-THEME-SETTING -->
-{% capture the_snippet_beae_global_theme_setting %}{% include 'beae-global-theme-setting' %}{% endcapture %}
-{% unless the_snippet_beae_global_theme_setting contains 'Liquid error' %}
-{{ the_snippet_beae_global_theme_setting }}
-{% endunless %}
-<!-- END BEAE-GLOBAL-THEME-SETTING -->
-</head>
+  </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
@@ -388,11 +372,5 @@
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
-  <!-- BEAE-FOOTER -->
-{%- render 'beae_footer' -%}
-<!-- END BEAE-FOOTER -->
-<!-- BEAE-AB-SNIPPET -->
-{%- render 'beae_ab_snippet' -%}
-<!-- END BEAE-AB-SNIPPET -->
-</body>
+  </body>
 </html>
